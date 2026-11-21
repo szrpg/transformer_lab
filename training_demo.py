@@ -60,3 +60,36 @@ for step in range(301):
 
     if step % 50 == 0:
         print(f"Step {step}: Loss = {loss.item():.6f}")
+
+
+model.eval()
+
+id_to_token = {idx: token for token, idx in vocab.items()}
+
+generated = [vocab["A"]]
+
+with torch.no_grad():
+    for step in range(3):
+        input_ids = torch.tensor(
+            [generated],
+            dtype=torch.long,
+            device=device,
+        )
+
+        logits, _ = model(input_ids)
+
+        next_logits = logits[0, -1, :]
+
+        next_id = int(torch.argmax(next_logits).item())
+
+        generated.append(next_id)
+
+        print(
+            f"Step {step+1}:",
+            [id_to_token[i] for i in generated],
+        )
+
+print(
+    "\nGenerated:",
+    " ".join(id_to_token[i] for i in generated),
+)
