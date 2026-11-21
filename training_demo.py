@@ -1,7 +1,8 @@
 import torch
-from torch import nn
 
 from gpt_model import GPTModel
+from trainer import Trainer
+from generator import Generator
 
 
 torch.manual_seed(42)
@@ -35,59 +36,26 @@ model = GPTModel(
     max_seq_len=16,
 ).to(device)
 
-criterion = nn.CrossEntropyLoss()
-
-optimizer = torch.optim.AdamW(
-    model.parameters(),
-    lr=.003
+trainer = Trainer(
+    model=model,
+    learning_rate=.003,
 )
 
-model.train()
+trainer.fit(
+    inputs=inputs,
+    targets=targets,
+    num_steps=301,
+    log_every=50,
+)
 
-for step in range(301):
-    optimizer.zero_grad()
+generator = Generator(model=model)
 
-    logits, _ = model(inputs)
-
-    loss = criterion(
-        logits.reshape(-1, len(vocab)),
-        targets.reshape(-1),
-    )
-
-    loss.backward()
-
-    optimizer.step()
-
-    if step % 50 == 0:
-        print(f"Step {step}: Loss = {loss.item():.6f}")
-
-
-model.eval()
+generated = generator.generate(
+    prompt_ids=[vocab["A"]],
+    max_new_tokens=3,
+)
 
 id_to_token = {idx: token for token, idx in vocab.items()}
-
-generated = [vocab["A"]]
-
-with torch.no_grad():
-    for step in range(3):
-        input_ids = torch.tensor(
-            [generated],
-            dtype=torch.long,
-            device=device,
-        )
-
-        logits, _ = model(input_ids)
-
-        next_logits = logits[0, -1, :]
-
-        next_id = int(torch.argmax(next_logits).item())
-
-        generated.append(next_id)
-
-        print(
-            f"Step {step+1}:",
-            [id_to_token[i] for i in generated],
-        )
 
 print(
     "\nGenerated:",
