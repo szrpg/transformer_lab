@@ -31,7 +31,10 @@ class Evaluator:
 
             predictions = logits.argmax(dim=-1)
 
-            accuracy = (predictions == targets).float().mean()
+            # 採点する位置を取得
+            valid = targets != -100
+
+            accuracy = (predictions[valid] == targets[valid]).float().mean()
 
         return {
             "loss": float(loss.item()),
