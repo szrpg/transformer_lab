@@ -1,0 +1,42 @@
+# modelのパラメータ調整、Transformerの意義
+
+seed = 42
+device = "auto"
+reference = "color_action_reference.json"
+
+[model]
+d_model = 32
+num_heads = 4
+d_ff = 2
+num_layers = 1
+max_seq_len = 16
+
+[training]
+learning_rate = 0.003
+num_steps = 41
+log_every = 10
+
+[data]
+# 以前のデモと同じ文・同じ順で学習する。
+train = [
+    "あかでねこはとまる。",
+    "あおでねこはすすむ。",
+    "あかでいぬはとまる。",
+    "あおでいぬはすすむ。",
+    "あかでとりはとまる。",
+    "あおでうまはすすむ。",
+]
+evaluation = [
+    "あおでとりはすすむ。",
+    "あかでうまはとまる。",
+]
+
+[generation]
+max_new_tokens = 4
+# expected は、プロンプトに続く正解の文字列。
+probes = [
+    { prompt = "あかでとりは", expected = "とまる。" },
+    { prompt = "あおでとりは", expected = "すすむ。" },
+    { prompt = "あかでうまは", expected = "とまる。" },
+    { prompt = "あおでうまは", expected = "すすむ。" },
+]

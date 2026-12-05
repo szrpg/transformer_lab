@@ -1,0 +1,99 @@
+{
+  "metrics": {
+    "train": {
+      "loss": 2.391948938369751,
+      "accuracy": 0.2222222238779068
+    },
+    "evaluation": {
+      "loss": 2.3522610664367676,
+      "accuracy": 0.3333333432674408
+    }
+  },
+  "generations": [
+    {
+      "prompt": "あかでとりは",
+      "expected": "とまる。",
+      "continuation": "とますす",
+      "task_match": false
+    },
+    {
+      "prompt": "あおでとりは",
+      "expected": "すすむ。",
+      "continuation": "とますす",
+      "task_match": false
+    },
+    {
+      "prompt": "あかでうまは",
+      "expected": "とまる。",
+      "continuation": "とますす",
+      "task_match": false
+    },
+    {
+      "prompt": "あおでうまは",
+      "expected": "すすむ。",
+      "continuation": "とますす",
+      "task_match": false
+    }
+  ],
+  "historical_comparison": null,
+  "vocab": {
+    "。": 0,
+    "あ": 1,
+    "い": 2,
+    "う": 3,
+    "お": 4,
+    "か": 5,
+    "こ": 6,
+    "す": 7,
+    "で": 8,
+    "と": 9,
+    "ぬ": 10,
+    "ね": 11,
+    "は": 12,
+    "ま": 13,
+    "む": 14,
+    "り": 15,
+    "る": 16
+  },
+  "optimizer": "AdamW",
+  "optimizer_defaults": {
+    "lr": 0.003,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "amsgrad": false,
+    "maximize": false,
+    "foreach": null,
+    "capturable": false,
+    "differentiable": false,
+    "fused": null,
+    "decoupled_weight_decay": true
+  },
+  "environment": {
+    "device": "mps",
+    "python": "3.12.3",
+    "torch": "2.15.0",
+    "platform": "macOS-26.5.1-arm64-arm-64bit"
+  },
+  "code": {
+    "git_commit": "ce1c90786b9cfc468568fe733f8c0125a6e84474",
+    "source_sha256": {
+      "run_experiment.py": "3542d4357f14e14a2bf6cab271da8f30472e7aa321733c4145e270fecf42ec1d",
+      "character_tokenizer.py": "74198825c5374859c35e0d0e4a325e0b5ffc146d949a6ef19b835a0e157e7df6",
+      "evaluator.py": "16fb31986a7640d62480d1265d2df366c30ed2e37af8134888d46be3042c71a4",
+      "generator.py": "772e6c40178114c570afda712013452541db38d75e3f483f2da423532b3d9307",
+      "multi_head_attention.py": "da642411d6c529a6f2c62d0236e9f84aaf25b49e8cacb0311b381fb963ba7e12",
+      "feed_forward.py": "f145f1327d58752715ef48e1dcae6c4039c411ca9e8e76925899db507ff0aa79",
+      "transformer_block.py": "9fcab3577a5a1b71be3080402876c18259b8a9129c45cdc1a61adee23a1506df",
+      "gpt_model.py": "fe9613b3a3bce1759704b06500f2e4e1460709c515bb88f31a2f6d293fdbb247",
+      "text_data_builder.py": "83cf1694f062812345acf2adf02ec3c2dbbefca47aef6cf8966e8f1b40faa3be",
+      "trainer.py": "0ff040eeeeec7298038d6f17801ca9764bd8b0283dda2ec2ab48740d86a0367c"
+    }
+  },
+  "started_utc": "2026-12-05T07:01:28.008836+00:00",
+  "config_sha256": "be102464fec8dfc6203d47cc4c295717fa0d83fe007a7fa67a6ee76063ee78f8",
+  "data_sha256": "253534317dc768634501af8eec93e6b04c57310e9633632d5e3141b5d59a612e"
+}
