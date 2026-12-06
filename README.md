@@ -1,8 +1,9 @@
-# 実験
+# テキスト生成
 
 ## 実行
 
 ```python
+cd text_generate
 poetry run python run_experiment.py --config experiments/color_action_h2.toml
 ```
 
@@ -16,3 +17,5 @@ poetry run python run_experiment.py --config experiments/color_action_h2.toml
 - training
 - data
 - generation
+
+# 画像生成
